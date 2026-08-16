@@ -23,7 +23,7 @@ first and turned out wrong, both are shown. Reproduce any of it with the
 | Verification | **1 843 968 vectors, exhaustive, RTL *and* gate level** |
 
 Earlier silicon: the same design hardened on GlobalFoundries `gf180mcu` at
-2×2 tiles, 3842 cells, 40.8 % utilisation. That chip is fabricated.
+2×2 tiles, 3842 cells, 40.8 % utilisation. That chip is simulated.
 
 ---
 

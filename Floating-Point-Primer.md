@@ -100,7 +100,7 @@ This unit implements five modes:
 | **Toward zero** | Truncate. |
 | **Toward +∞** | Round up. |
 | **Toward −∞** | Round down. |
-| **Nearest-odd** | Nearest; ties to odd. Useful for avoiding double-rounding error when results are re-rounded later. |
+| **Round-to-odd** | Truncate; if the result is inexact, force the last bit to 1 (not "nearest, ties to odd"). Avoids double-rounding error when a result is later re-rounded to a narrower format. Not an IEEE 754 mode, but defined by IEEE P3109 (`ToOdd`). |
 
 To decide correctly the hardware cannot simply discard the extra bits. It needs
 three pieces of information about what was thrown away:

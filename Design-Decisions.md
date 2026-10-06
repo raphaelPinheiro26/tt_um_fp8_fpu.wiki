@@ -182,9 +182,12 @@ local density, not total area.
 Five layers — golden vectors, block-level cocotb, constrained-random pyuvm,
 formal, DFT — and they are not duplicates.
 
-**Evidence, not theory.** A real SCALB bug was found by the pyuvm testbench
-precisely because SCALB was outside the golden-vector set at the time. That is
-the whole justification for the coverage pass that produced this design.
+**Evidence, not theory.** A real SCALB bug was found by the pyuvm testbench.
+It could not have been found by the exhaustive sweep even with SCALB included,
+because that sweep runs one opcode at a time and the bug needs a DIV/SQRT in
+flight with a SCALB pending (verified by re-introducing the bug — see
+[Coverage & Sign-off](Coverage-and-Signoff)). That is the whole justification for
+keeping a layer that mixes operations.
 
 The same gap nearly repeated with the conversions: after they were implemented,
 the pyuvm opcode pool was still `[0..13]` and `sim/cocotb/unit` did not even

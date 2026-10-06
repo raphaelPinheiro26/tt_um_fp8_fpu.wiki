@@ -283,7 +283,7 @@ Five independent layers, all green on the 18-opcode design:
 | Top-level golden vectors | cocotb + Icarus | Result, flags and exceptions for **every** input, RTL and post-PnR | 1 843 968 vectors, ALL PASS at both levels |
 | Block-level | cocotb | `tiny_fp8_unit`, pipeline, controller, handshake in isolation | pass |
 | Constrained-random | pyuvm | Sequences the vector set does not generate; scoreboard vs the same reference model | pass, all 18 opcodes |
-| Formal | SymbiYosys + yosys | Protocol properties of the elastic pipeline: output persistence, `valid_out` stickiness, liveness; plus SAT equivalence for datapath refactors | ALL FORMAL TASKS PASSED |
+| Formal | SymbiYosys + yosys | Protocol (safety) properties of the elastic pipeline: output persistence, `valid_out` stickiness (liveness not proven); plus SAT equivalence for datapath refactors | ALL FORMAL TASKS PASSED |
 | DFT | yosys | Scan-register insertion and flop inventory | pass |
 
 Two notes worth keeping:
@@ -293,9 +293,9 @@ Two notes worth keeping:
   opcodes with no change to the proof. Protocol properties that do not
   enumerate the instruction set age well; ones that do, do not.
 - The layers genuinely catch different things. The pyuvm testbench is what
-  found the SCALB bug that motivated the whole coverage pass — SCALB was
-  outside the golden-vector set at the time. Redundancy across layers is not
-  waste here; it is the reason that bug was not taped out.
+  found the SCALB bug that motivated the whole coverage pass. Redundancy across
+  layers is not waste here; it is the reason that bug was not taped out — see
+  the historical note below for why the exhaustive sweep could not have caught it.
 
 ## Known gaps
 
@@ -310,7 +310,12 @@ Two notes worth keeping:
   numbers a board would produce.
 - **Third-party comparison.** Absolute area/power/frequency are reported, but
   not yet compared against published FP8 units. Needed before submission.
-- **Historical note.** A real SCALB bug was found by the pyuvm constrained-random
-  testbench (see the comment in `src/fp8_elastic_pipeline.v`) precisely because
-  SCALB was outside the golden-vector sign-off set. That gap is now closed —
-  and it is the concrete evidence that the coverage argument is not theoretical.
+- **Historical note — the SCALB bug and the limit of exhaustiveness.** A real
+  bug (a pending SCALB corrupting an in-flight DIV/SQRT) was found by the pyuvm
+  constrained-random testbench. SCALB was outside the golden-vector set at the
+  time, but adding it does **not** close the gap: `regress.sh` runs the sweep
+  **per opcode**, so a DIV is never in flight while a SCALB waits at the input.
+  Re-introducing the bug confirms it: 3,000 DIV-only and 3,000 SCALB-only vectors
+  pass; 6,000 alternating DIV/SCALB vectors fail on the first case; the fixed RTL
+  passes the alternating set. The exhaustive sweep covers the *operand* space of
+  each operation, not the space of operation *sequences*.

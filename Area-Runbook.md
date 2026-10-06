@@ -64,7 +64,7 @@ cd ..
 
 cd test
 chmod +x regress.sh             
-JOBS=$(nproc) ./regress.sh             # all 14 opcodes, ~1.84M vectors
+JOBS=$(nproc) ./regress.sh             # all 18 opcodes, ~1.84M vectors
 cd ..
 ```
 

@@ -100,7 +100,7 @@ cd ../../..
 
 cd verification/uvm/pyuvm
 make                        # Fp8SmokeTest (fast)
-make TEST=Fp8FullRandomTest # all 14 opcodes
+make TEST=Fp8FullRandomTest # all 18 opcodes
 cd ../../..
 
 cd verification/dft

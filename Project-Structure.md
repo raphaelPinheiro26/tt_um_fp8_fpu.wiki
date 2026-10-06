@@ -114,7 +114,7 @@ Each layer catches something the vectors do not.
 
 | Path | Role |
 |---|---|
-| `verification/formal/` | SymbiYosys proofs. `*_fv.sv` are the property wrappers, `*.sby` the job files, `run.sh` runs all. Proves **protocol** properties of the elastic pipeline — output persistence, `valid_out` stickiness, liveness — over all inputs and all reachable states. |
+| `verification/formal/` | SymbiYosys proofs. `*_fv.sv` are the property wrappers, `*.sby` the job files, `run.sh` runs all. Proves **protocol** properties of the elastic pipeline — output persistence, `valid_out` stickiness (safety only; the buffer proof is unbounded k-induction, the full-pipeline proof is BMC to depth 24). |
 | `verification/uvm/pyuvm/` | Constrained-random UVM in Python: `fp8_seq` generates stimulus, `fp8_bfm` drives pins, `fp8_ref` predicts using the *same* golden model, `fp8_components` scoreboards. Generates sequences the vector replay does not. |
 | `verification/uvm/sv_uvm/` | SystemVerilog UVM skeleton, for a commercial simulator. |
 | `verification/dft/` | Scan-register insertion (`scan_insert.ys`) and flop inventory. |

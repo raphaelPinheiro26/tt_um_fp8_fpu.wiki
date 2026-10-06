@@ -80,7 +80,7 @@ COPYSIGN are pure bit-level sign operations (no exceptions, no NaN signalling).
 | 1 | `001` | ZERO | truncate (toward zero) |
 | 2 | `010` | UP | toward +∞ |
 | 3 | `011` | DOWN | toward −∞ |
-| 4 | `100` | ODD | round to nearest, ties to **odd** |
+| 4 | `100` | ODD | round to **odd**: truncate, set the last bit to 1 if inexact |
 
 ## Classification flags (`FLAG_WIDTH = 7`)
 
@@ -120,7 +120,24 @@ datapath.
 ## Other header parameters
 
 `FLAG_WIDTH=7`, `EXC_WIDTH=5`, `OP_WIDTH=5`, `RD_WIDTH=4`. The wide-ruler sizing
-shared between execute and normalize: `NRM_G=20` (alignment guard),
-`NRM_ACCW=26` (add/sub accumulator width), `NRM_QDIV=5` (divide quotient
-fraction bits). Exponent limits: `EXP_MAX=1110` (14), `EXP_INF_NAN=1111`,
+shared between execute and normalize: `NRM_G=4` (alignment guard, was 20),
+`NRM_ACCW=10` (add/sub accumulator width, was 26), `NRM_MW=8` (pre-rounding
+bus, was 16), `NRM_QDIV=5` (divide quotient fraction bits). Exponent limits: `EXP_MAX=1110` (14), `EXP_INF_NAN=1111`,
 `EXP_ZERO_SUB=0000`.
+
+## Deviations from IEEE 754 (by design)
+
+Every finite result is the correctly rounded exact value in the selected mode.
+Flags are defined from the **delivered** result, with minimal logic. Compared
+with IEEE 754-2019 this gives five documented deviations:
+
+| | Behaviour here | IEEE 754 |
+|---|---|---|
+| D1 | One NaN class: every NaN is quiet; generated NaN is `0x79` | quiet/signalling distinguished by the first trailing-significand bit (recommended); `0x79` would be signalling |
+| D2 | `overflow` raised only when the delivered result is ±Inf (RTZ / round-to-odd / opposite-side directed modes deliver the largest finite with `inexact` only) | raised whenever the rounded result with unbounded exponent exceeds the largest finite |
+| D3 | `underflow` raised only when a non-zero exact value is delivered as zero | raised for tiny **and** inexact results (subnormal inexact included) |
+| D4 | binary arithmetic ops raise `invalid` for any NaN operand; SQRT, SCALB and ROUNDINT propagate NaN quietly | only signalling NaNs raise `invalid` |
+| D5 | zero ± zero: `(−0)−(+0)` → +0 outside RDN; `(+0)−(−0)` → −0 in RDN; `(+0)+(−0)` → +0 in RDN | −0, +0 and −0 respectively |
+
+None affects the value of a finite non-zero result. The reference model encodes
+the same semantics, so the exhaustive sign-off checks the RTL against them.

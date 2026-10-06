@@ -20,8 +20,8 @@ minifloat, enumeration comes back within reach.
 |---|---|
 | Format | FP8 E4M3 — 1 sign, 4 exponent (bias 7), 3 mantissa |
 | Operations | 18: add, sub, mul, div, sqrt, min, max, abs, classify, compare, scalb, roundToIntegral, neg, copySign, and 4 integer conversions |
-| Rounding | nearest-even, toward-zero, up, down, nearest-odd |
-| Process | `sky130A`, 1×2 tiles · previously `gf180mcu` at 2×2 (fabricated) |
+| Rounding | nearest-even, toward-zero, up, down, round-to-odd |
+| Process | `sky130A`, 1×2 tiles · earlier `gf180mcu` 2×2 hardening (not submitted — shuttle slots closed) |
 | Utilisation | 71.6 %, 0 detailed-routing violations |
 | Timing | reg-to-reg critical path 15.8 ns at the slow corner (~63 MHz headroom) |
 | Power | ≈ 2.3 mW |
@@ -65,7 +65,7 @@ Five independent layers, each catching something the others do not:
 | Golden vectors | Result, flags and exceptions for **every** input, RTL and gate level |
 | Block-level cocotb | Each block in isolation, so failures localise |
 | Constrained-random (pyuvm) | Sequences the vector replay does not generate |
-| Formal (SymbiYosys) | Elastic-protocol properties over all states: no loss, no reordering, liveness |
+| Formal (SymbiYosys) | Elastic-protocol safety properties: no loss, no reordering (liveness not proven) |
 | DFT | Scan insertion and flop inventory |
 
 The redundancy is not waste. A real SCALB bug was found by the random testbench
@@ -76,6 +76,7 @@ Details: [Coverage & Sign-off](Coverage-and-Signoff).
 
 ## Status
 
-The `gf180mcu` chip is fabricated. The `sky130A` version is submitted for the
+The design was first hardened on `gf180mcu` (2×2 tiles) but never submitted: the
+shuttle's slots closed first. The `sky130A` version is submitted for the
 **ttsky26c** shuttle. The FPU is verified as a block; coupling it to a RISC-V
 core and measuring speedup is the next step, and does not require an FPGA.

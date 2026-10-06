@@ -23,9 +23,11 @@ taped-out RTL that the exhaustive per-operation vectors had missed.
   `fin_sign/fin_mw/fin_er`, **corrupting the in-flight divide/sqrt result**. The
   neighbouring special-case path was already `n_busy`-qualified; SCALB wasn't.
 - **Fix (one line):** `wire is_scalb = ~n_busy & (opcode == `OPCODE_SCALB);`
-- **Why sign-off missed it:** `SCALB` was never in `vectors.hex`, so the
-  DIV→SCALB interleaving that triggers it never occurred — the bug lives in the
-  *interaction between operations*.
+- **Why sign-off missed it:** the bug lives in the *interaction between
+  operations*. SCALB was not in `vectors.hex` at the time, but even with it the
+  per-opcode exhaustive regression would not trigger it (no DIV in flight while a
+  SCALB is pending). Re-introducing the bug: DIV-only and SCALB-only vector sets
+  pass; an alternating DIV/SCALB set fails on its first case.
 - **Validated (Icarus):** 12,500+ random ops across all 14 opcodes pass; a fixed
   seed flips from 7 mismatches to 0; the golden-vector replay (6,000 vectors +
   back-pressure) still passes.
@@ -76,7 +78,7 @@ pip install -r verification/uvm/requirements.txt   # cocotb + pyuvm
 cd verification/uvm/pyuvm
 make                         # Fp8SmokeTest (fast: arith ops, RNE)
 make TEST=Fp8ArithTest       # ADD/SUB/MUL/DIV, all 5 rounding modes
-make TEST=Fp8FullRandomTest  # all 14 opcodes, all rounding modes
+make TEST=Fp8FullRandomTest  # all 18 opcodes, all rounding modes
 make SIM=verilator           # switch simulator
 ```
 

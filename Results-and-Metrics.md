@@ -12,7 +12,7 @@ first and turned out wrong, both are shown. Reproduce any of it with the
 |---|---|
 | Format | FP8 E4M3 (1 sign, 4 exponent, 3 mantissa, bias 7) |
 | Operations | **18** — arithmetic, comparison, manipulation, integer conversion |
-| Rounding modes | 5 (nearest-even, toward-zero, up, down, nearest-odd) |
+| Rounding modes | 5 (nearest-even, toward-zero, up, down, round-to-odd) |
 | Process | ChipFoundry `sky130A`, 1×2 Tiny Tapeout tiles |
 | Core utilisation | **71.6 %** |
 | Wire length | 96 460 µm |
@@ -22,8 +22,9 @@ first and turned out wrong, both are shown. Reproduce any of it with the
 | Total power | ≈ 2.3 mW (default switching activity) |
 | Verification | **1 843 968 vectors, exhaustive, RTL *and* gate level** |
 
-Earlier silicon: the same design hardened on GlobalFoundries `gf180mcu` at
-2×2 tiles, 3842 cells, 40.8 % utilisation. That chip is simulated.
+Earlier hardening (not silicon): the same design hardened on GlobalFoundries
+`gf180mcu` at 2×2 tiles, 3842 cells, 40.8 % utilisation. That version was never
+submitted — the gf180 shuttle slots closed before submission.
 
 ---
 

@@ -213,7 +213,7 @@ ciel enable --pdk gf180mcu <hash>    # download/activate a version
 Then run `librelane config.json` with a minimal config pointing `"PDK"` at the
 process you want.
 
-## 8. Metrics for the PhD
+## 8. Metrics for the Master Degree
 
 ```sh
 # single-run table (area + cells + timing + power + estimated Fmax)

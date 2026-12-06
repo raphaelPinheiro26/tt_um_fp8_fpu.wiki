@@ -21,7 +21,7 @@ minifloat, enumeration comes back within reach.
 | Format | FP8 E4M3 — 1 sign, 4 exponent (bias 7), 3 mantissa |
 | Operations | 18: add, sub, mul, div, sqrt, min, max, abs, classify, compare, scalb, roundToIntegral, neg, copySign, and 4 integer conversions |
 | Rounding | nearest-even, toward-zero, up, down, round-to-odd |
-| Process | `sky130A`, 1×2 tiles · earlier `gf180mcu` 2×2 hardening (not submitted — shuttle slots closed) |
+| Process | `sky130A`, 1×2 tiles · earlier `gf180mcu` 2×2 hardening (not submitted — ran local) |
 | Utilisation | 71.6 %, 0 detailed-routing violations |
 | Timing | reg-to-reg critical path 15.8 ns at the slow corner (~63 MHz headroom) |
 | Power | ≈ 2.3 mW |
